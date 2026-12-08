@@ -1,10 +1,10 @@
 # money
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Money types for Rust: CurrencyAmount with Decimal precision, multi-currency support, FX conversion, and formatting. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [decimal-money](https://docs.rs/decimal-money): v?, 
+- [decimal-money](https://docs.rs/decimal-money): v1.1.2, Money types for Rust: CurrencyAmount with Decimal precision, multi-currency support, FX conversion, and formatting
 
 ## Docs
 
