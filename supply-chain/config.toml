@@ -25,6 +25,9 @@ url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 [imports.zcash]
 url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/audits.toml"
 
+[policy.decimal-money]
+audit-as-crates-io = false
+
 [[exemptions.ahash]]
 version = "0.7.8"
 criteria = "safe-to-deploy"
@@ -178,7 +181,7 @@ version = "1.21.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.pin-project-lite]]
-version = "0.2.17"
+version = "0.2.19"
 criteria = "safe-to-deploy"
 
 [[exemptions.plotters]]
@@ -286,19 +289,19 @@ version = "0.3.1"
 criteria = "safe-to-run"
 
 [[exemptions.serde]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_core]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_derive]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_json]]
-version = "1.0.151"
+version = "1.0.157"
 criteria = "safe-to-deploy"
 
 [[exemptions.slab]]
