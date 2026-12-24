@@ -1,8 +1,5 @@
 # Changelog
 
-All notable changes are documented here.
-
-
 All notable changes to this project are documented here. Format: [Keep a
 Changelog](https://keepachangelog.com/); versions follow [semver](https://semver.org).
 
@@ -11,7 +8,7 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
 ### Added
 
 - `Currency::USDC`: USD Coin stablecoin, the estate standard for paid-endpoint
-  pricing (need-radar x402-wrapper REQ-1). Not ISO 4217 — follows the
+  pricing (need-radar x402-wrapper REQ-1). Not ISO 4217; follows the
   existing crypto-asset pattern (BTC/ETH): display code `USDC` for both
   `code()` and `symbol()`, `"USDC".parse::<Currency>()` (case-insensitive),
   `decimal_places() == 6` (USDC is 6-decimal on Base), `is_crypto() == true`.
