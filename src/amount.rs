@@ -399,6 +399,36 @@ mod tests {
         assert_eq!(rounded.amount, Decimal::try_from("20.00").unwrap());
     }
 
+    /// USDC arithmetic at 6 dp (x402 REQ-1): 1_000_001 minor units is
+    /// exactly 1.000001 USDC — Decimal-backed, never float-truncated, and
+    /// `round()` honors the 6-decimal minor unit instead of USD's 2.
+    #[test]
+    fn test_usdc_six_decimal_arithmetic() {
+        let one = CurrencyAmount::from_str_values("1.000000", Currency::USDC).unwrap();
+        let micro = CurrencyAmount::from_str_values("0.000001", Currency::USDC).unwrap();
+
+        let sum = (one.clone() + micro).unwrap();
+        assert_eq!(sum.amount, Decimal::try_from("1.000001").unwrap());
+        assert_eq!(sum.currency, Currency::USDC);
+
+        let diff = (sum - one).unwrap();
+        assert_eq!(diff.amount, Decimal::try_from("0.000001").unwrap());
+
+        // Minor-unit mantissa over scale divides exactly in Decimal.
+        let fee = CurrencyAmount::new(
+            Decimal::from(1_000_001) / Decimal::from(1_000_000),
+            Currency::USDC,
+        );
+        assert_eq!(fee.amount, Decimal::try_from("1.000001").unwrap());
+
+        // 9 in the 7th decimal place rounds up at the 6-decimal minor unit.
+        let submicro = CurrencyAmount::from_str_values("0.0000009", Currency::USDC).unwrap();
+        assert_eq!(
+            submicro.round().amount,
+            Decimal::try_from("0.000001").unwrap()
+        );
+    }
+
     #[test]
     fn test_round_to_explicit_places() {
         let amount = CurrencyAmount::new(Decimal::try_from("19.999").unwrap(), Currency::USD);

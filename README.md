@@ -17,7 +17,7 @@ Money types for Rust; `CurrencyAmount` with `Decimal` precision, multi-currency 
 ## Features
 
 - **Decimal precision**; Uses `rust_decimal` for exact arithmetic
-- **56 currencies**; Fiat and crypto (USD, EUR, GBP, JPY, BTC, ETH, ...) with
+- **57 currencies**; Fiat and crypto (USD, EUR, GBP, JPY, BTC, ETH, USDC, ...) with
   ISO 4217 minor-unit exponents (including 0-decimal JPY/KRW and 3-decimal
   KWD/BHD)
 - **Allocation**; `allocate(&[Decimal])` splits amounts proportionally with

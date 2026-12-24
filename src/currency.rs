@@ -81,6 +81,8 @@ pub enum Currency {
     BTC,
     /// Ethereum.
     ETH,
+    /// USD Coin (stablecoin, 6-decimal minor unit).
+    USDC,
     /// Israeli New Shekel.
     ILS,
     /// New Taiwan Dollar.
@@ -181,6 +183,7 @@ impl Currency {
             Currency::TND => "TND",
             Currency::BTC => "BTC",
             Currency::ETH => "ETH",
+            Currency::USDC => "USDC",
         }
     }
 
@@ -243,11 +246,13 @@ impl Currency {
             Currency::TND => "DT",
             Currency::BTC => "\u{20BF}",
             Currency::ETH => "\u{039E}",
+            Currency::USDC => "USDC",
         }
     }
 
     /// Returns the number of decimal places for the currency, per ISO 4217
-    /// minor-unit exponents.
+    /// minor-unit exponents. Crypto assets use their native on-chain
+    /// precision instead (BTC 8, ETH 18, USDC 6).
     pub fn decimal_places(&self) -> u32 {
         match self {
             // Zero-minor-unit currencies.
@@ -256,13 +261,14 @@ impl Currency {
             Currency::KWD | Currency::BHD | Currency::OMR | Currency::JOD | Currency::TND => 3,
             Currency::BTC => 8,
             Currency::ETH => 18,
+            Currency::USDC => 6,
             _ => 2,
         }
     }
 
     /// Returns true if this is a cryptocurrency.
     pub fn is_crypto(&self) -> bool {
-        matches!(self, Currency::BTC | Currency::ETH)
+        matches!(self, Currency::BTC | Currency::ETH | Currency::USDC)
     }
 }
 
@@ -333,6 +339,7 @@ impl std::str::FromStr for Currency {
             "TND" => Ok(Currency::TND),
             "BTC" => Ok(Currency::BTC),
             "ETH" => Ok(Currency::ETH),
+            "USDC" => Ok(Currency::USDC),
             _ => Err(crate::error::MoneyError::InvalidAmount(format!(
                 "Unknown currency: {s}"
             ))),
@@ -428,6 +435,7 @@ mod tests {
             Currency::BDT,
             Currency::BTC,
             Currency::ETH,
+            Currency::USDC,
             Currency::ILS,
             Currency::TWD,
             Currency::ARS,
@@ -448,7 +456,7 @@ mod tests {
             Currency::JOD,
             Currency::TND,
         ];
-        assert_eq!(ALL.len(), 56);
+        assert_eq!(ALL.len(), 57);
 
         for currency in ALL {
             let code = currency.code();
@@ -460,6 +468,7 @@ mod tests {
                 Currency::KWD | Currency::BHD | Currency::OMR | Currency::JOD | Currency::TND => 3,
                 Currency::BTC => 8,
                 Currency::ETH => 18,
+                Currency::USDC => 6,
                 _ => 2,
             };
             assert_eq!(currency.decimal_places(), expected_places, "{code}");
@@ -532,6 +541,7 @@ mod tests {
             Currency::TND,
             Currency::BTC,
             Currency::ETH,
+            Currency::USDC,
         ];
         for currency in ALL {
             let displayed = currency.to_string();
@@ -562,5 +572,28 @@ mod tests {
     fn test_currency_display_is_iso_code() {
         assert_eq!(Currency::EUR.to_string(), "EUR");
         assert_eq!(Currency::ETH.to_string(), "ETH");
+    }
+
+    /// USDC: not ISO 4217, but the estate stablecoin standard for paid
+    /// endpoints (x402 REQ-1): code "USDC", 6-decimal minor unit, crypto.
+    #[test]
+    fn test_usdc_metadata() {
+        assert_eq!(Currency::USDC.code(), "USDC");
+        assert_eq!(Currency::USDC.symbol(), "USDC");
+        assert_eq!(Currency::USDC.decimal_places(), 6);
+        assert!(Currency::USDC.is_crypto());
+        assert_eq!(Currency::USDC.to_string(), "USDC");
+        assert_eq!("USDC".parse::<Currency>().unwrap(), Currency::USDC);
+        assert_eq!("usdc".parse::<Currency>().unwrap(), Currency::USDC);
+        assert!("USDT".parse::<Currency>().is_err());
+    }
+
+    #[cfg(feature = "serde_impl")]
+    #[test]
+    fn test_usdc_serde_roundtrip() {
+        let json = serde_json::to_string(&Currency::USDC).unwrap();
+        assert_eq!(json, "\"USDC\"");
+        let parsed: Currency = serde_json::from_str(&json).unwrap();
+        assert_eq!(parsed, Currency::USDC);
     }
 }
