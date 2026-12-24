@@ -1,10 +1,29 @@
 # Changelog
 
-All notable changes are documented here.
-
-
 All notable changes to this project are documented here. Format: [Keep a
 Changelog](https://keepachangelog.com/); versions follow [semver](https://semver.org).
+
+## [2.0.0] - 2026-12-24
+
+### Breaking
+
+- `Currency` gains the `USDC` variant (see Added). `Currency` is an exhaustive
+  public enum without `#[non_exhaustive]`, so a new variant is a
+  semver-major change per cargo-semver-checks (`enum_variant_added`); this
+  release is therefore 2.0.0, not a minor bump. USDC is appended as the last
+  variant so the implicit discriminants of all earlier variants are
+  unchanged. The interim 1.2.0 publish is yanked on crates.io.
+
+### Added
+
+- `Currency::USDC`: USD Coin stablecoin, the estate standard for paid-endpoint
+  pricing (need-radar x402-wrapper REQ-1). Not ISO 4217; follows the
+  existing crypto-asset pattern (BTC/ETH): display code `USDC` for both
+  `code()` and `symbol()`, `"USDC".parse::<Currency>()` (case-insensitive),
+  `decimal_places() == 6` (USDC is 6-decimal on Base), `is_crypto() == true`.
+  Decimal-backed arithmetic keeps 6-dp fees exact: 1_000_001 minor units is
+  exactly 1.000001 USDC, never float-truncated. Serde serializes the variant
+  as `"USDC"`.
 
 ## [1.1.1] - 2026-09-12
 
