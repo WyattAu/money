@@ -81,8 +81,6 @@ pub enum Currency {
     BTC,
     /// Ethereum.
     ETH,
-    /// USD Coin (stablecoin, 6-decimal minor unit).
-    USDC,
     /// Israeli New Shekel.
     ILS,
     /// New Taiwan Dollar.
@@ -121,6 +119,9 @@ pub enum Currency {
     JOD,
     /// Tunisian Dinar.
     TND,
+    /// USD Coin (stablecoin, 6-decimal minor unit). Appended last so the
+    /// implicit discriminants of earlier variants never shift.
+    USDC,
 }
 
 impl Currency {

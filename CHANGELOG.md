@@ -3,7 +3,16 @@
 All notable changes to this project are documented here. Format: [Keep a
 Changelog](https://keepachangelog.com/); versions follow [semver](https://semver.org).
 
-## [1.2.0] - 2026-12-24
+## [2.0.0] - 2026-12-24
+
+### Breaking
+
+- `Currency` gains the `USDC` variant (see Added). `Currency` is an exhaustive
+  public enum without `#[non_exhaustive]`, so a new variant is a
+  semver-major change per cargo-semver-checks (`enum_variant_added`); this
+  release is therefore 2.0.0, not a minor bump. USDC is appended as the last
+  variant so the implicit discriminants of all earlier variants are
+  unchanged. The interim 1.2.0 publish is yanked on crates.io.
 
 ### Added
 
