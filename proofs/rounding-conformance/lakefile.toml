@@ -1,0 +1,10 @@
+name = "rounding-conformance"
+version = "0.1.0"
+defaultTargets = ["RoundingConformance"]
+
+[[lean_lib]]
+name = "RoundingConformance"
+# The lib root is RoundingConformance.lean (by name); the submodules are
+# explicit roots so they build as library targets (a bare glob string
+# matches only the exact module — Rounding.Basic needs to be a root).
+roots = ["Rounding.Basic", "Rounding.Fixtures"]
