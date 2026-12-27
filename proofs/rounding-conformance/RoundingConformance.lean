@@ -15,9 +15,10 @@ rot; regenerating fixtures re-proves it (proofs/README.md, track B).
 
 open RoundingConformance
 
-/-- For every extracted fixture row, the SPEC's rounding function
-equals the implementation's output mantissa. -/
+/-- For every extracted fixture row — positive and negative — the
+SPEC's signed rounding function equals the implementation's output
+mantissa. -/
 theorem conformance :
     ∀ (m : Int) (f : Nat) (pol : Policy) (out : Int),
-      (m, f, pol, out) ∈ fixtures → specRound m f pol = out := by
+      (m, f, pol, out) ∈ fixtures → specRoundSigned m f pol = out := by
   decide

@@ -37,4 +37,20 @@ def specRound (m : Int) (factor : Nat) (pol : Policy) : Int :=
       else if 2 * r < f then q
       else if q % 2 == 0 then q else q + 1
 
+/-- Iteration 2: the signed domain. `rust_decimal` rounds the decimal
+value, so on negatives the policies mirror: half-policies are
+sign-symmetric, and floor/ceiling swap (floor of a negative is the
+ceiling of its magnitude, negated). Stated against the extracted
+negative-magnitude fixtures rather than assumed. -/
+def specRoundSigned (m : Int) (factor : Nat) (pol : Policy) : Int :=
+  if m ≥ 0 then specRound m factor pol
+  else
+    let a := -m
+    match pol with
+    | .floor => -(specRound a factor .ceiling)
+    | .ceiling => -(specRound a factor .floor)
+    | .halfUp => -(specRound a factor .halfUp)
+    | .halfDown => -(specRound a factor .halfDown)
+    | .halfEven => -(specRound a factor .halfEven)
+
 end RoundingConformance

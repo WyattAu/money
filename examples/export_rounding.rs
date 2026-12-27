@@ -22,6 +22,13 @@ const MANTISSAS: [i128; 23] = [
     0, 1, 5, 10, 15, 25, 35, 49, 50, 51, 99, 100, 105, 115, 125, 149, 150,
     151, 249, 250, 255, 1234, 1255,
 ];
+/// Iteration 2: their negatives (0 excluded — already covered), so the
+/// bridge proves the sign-mirror semantics (floor↔ceiling swap,
+/// half-policies symmetric), not just the non-negative core.
+const NEGATIVE_MANTISSAS: [i128; 22] = [
+    -1, -5, -10, -15, -25, -35, -49, -50, -51, -99, -100, -105, -115, -125,
+    -149, -150, -151, -249, -250, -255, -1234, -1255,
+];
 
 fn policy_idx(p: RoundingPolicy) -> u8 {
     match p {
@@ -35,7 +42,7 @@ fn policy_idx(p: RoundingPolicy) -> u8 {
 
 fn main() {
     let mut rows: Vec<serde_json::Value> = Vec::new();
-    for &m in &MANTISSAS {
+    let mut emit = |m: i128, rows: &mut Vec<serde_json::Value>| {
         for &p in &PLACES {
             for policy in [
                 RoundingPolicy::HalfUp,
@@ -60,6 +67,12 @@ fn main() {
                 }));
             }
         }
+    };
+    for &m in &MANTISSAS {
+        emit(m, &mut rows);
+    }
+    for &m in &NEGATIVE_MANTISSAS {
+        emit(m, &mut rows);
     }
     let doc = serde_json::json!({
         "scale": SCALE,
