@@ -1,4 +1,4 @@
-# proofs/ — the extraction bridge (track B)
+# proofs/ - the extraction bridge (track B)
 
 accounting-spec's Lean formalization (76 theorems, zero `sorry`s) proves
 the money spec's *internal* algebra; its own header states the remaining
@@ -30,7 +30,7 @@ proofs/rounding-conformance/       Lean 4 core only (no mathlib),
 ```
 
 Gate: `lake build` (hosting01, elan; lean-toolchain v4.35.0). The
-theorem is checked by the kernel on every build — the bridge cannot
+theorem is checked by the kernel on every build, so the bridge cannot
 silently rot, and regenerating fixtures re-proves it.
 
 ## Regenerate
@@ -48,7 +48,7 @@ cargo run --example export_rounding | python3 proofs/gen_fixtures.py
 - Coverage is the fixture set (230 rows), not all of ℝ: this proves
   *agreement on the extracted corpus*, plus the SPEC function's
   definition. Full equivalence needs a mathematical proof of specRound
-  ≡ rust_decimal's algorithm — Iterations.md's extraction roadmap.
+  ≡ rust_decimal's algorithm (Iterations.md extraction roadmap).
 - The `fixtures.json` envelope (kind `money.rounding-fixtures`) is
   durable state under the estate.data standard; schemas/kinds/ carries
   its schema when a second consumer appears (EP-3).

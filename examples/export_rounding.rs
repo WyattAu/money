@@ -19,15 +19,15 @@ const PLACES: [u32; 2] = [0, 1];
 /// Interesting mantissas at scale 2: zero, sub-midpoints, exact
 /// midpoints for both factors (10, 100), above-midpoints, carries.
 const MANTISSAS: [i128; 23] = [
-    0, 1, 5, 10, 15, 25, 35, 49, 50, 51, 99, 100, 105, 115, 125, 149, 150,
-    151, 249, 250, 255, 1234, 1255,
+    0, 1, 5, 10, 15, 25, 35, 49, 50, 51, 99, 100, 105, 115, 125, 149, 150, 151, 249, 250, 255,
+    1234, 1255,
 ];
 /// Iteration 2: their negatives (0 excluded — already covered), so the
 /// bridge proves the sign-mirror semantics (floor↔ceiling swap,
 /// half-policies symmetric), not just the non-negative core.
 const NEGATIVE_MANTISSAS: [i128; 22] = [
-    -1, -5, -10, -15, -25, -35, -49, -50, -51, -99, -100, -105, -115, -125,
-    -149, -150, -151, -249, -250, -255, -1234, -1255,
+    -1, -5, -10, -15, -25, -35, -49, -50, -51, -99, -100, -105, -115, -125, -149, -150, -151, -249,
+    -250, -255, -1234, -1255,
 ];
 
 fn policy_idx(p: RoundingPolicy) -> u8 {
@@ -40,9 +40,9 @@ fn policy_idx(p: RoundingPolicy) -> u8 {
     }
 }
 
-fn main() {
+fn main() -> Result<(), serde_json::Error> {
     let mut rows: Vec<serde_json::Value> = Vec::new();
-    let mut emit = |m: i128, rows: &mut Vec<serde_json::Value>| {
+    for &m in MANTISSAS.iter().chain(NEGATIVE_MANTISSAS.iter()) {
         for &p in &PLACES {
             for policy in [
                 RoundingPolicy::HalfUp,
@@ -53,8 +53,7 @@ fn main() {
             ] {
                 let d = Decimal::from_i128_with_scale(m, SCALE);
                 let amt = CurrencyAmount::new(d, Currency::USD);
-                let out = amt.round_to_with_policy(p, policy);
-                let res = out.amount;
+                let res = amt.round_to_with_policy(p, policy).amount;
                 assert_eq!(
                     res.scale(),
                     p,
@@ -67,16 +66,11 @@ fn main() {
                 }));
             }
         }
-    };
-    for &m in &MANTISSAS {
-        emit(m, &mut rows);
-    }
-    for &m in &NEGATIVE_MANTISSAS {
-        emit(m, &mut rows);
     }
     let doc = serde_json::json!({
         "scale": SCALE,
         "rows": rows,
     });
-    println!("{}", serde_json::to_string_pretty(&doc).unwrap());
+    println!("{}", serde_json::to_string_pretty(&doc)?);
+    Ok(())
 }
