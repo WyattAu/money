@@ -264,6 +264,8 @@ impl CurrencyAmount {
     }
 
     /// Returns the amount as a f64 (may lose precision).
+    // display-only float: documented lossy accessor for logging/interop;
+    // do not use the result for money arithmetic
     pub fn to_f64(&self) -> Option<f64> {
         self.amount.to_f64()
     }
