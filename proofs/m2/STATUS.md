@@ -1,10 +1,10 @@
-# M2 status (2026-12-30): Charon extraction ✓ — Aeneas Lean generation BLOCKED on OCaml provisioning
+# M2 status (2026-12-30): Charon extraction ✓ - Aeneas Lean generation BLOCKED on OCaml provisioning
 
 ## What succeeded
 
 - charon v0.1.343 installed (built with its pinned nightly-2026-11-25
   + rustc-dev; `cargo +nightly-2026-11-25 install --locked --git
-  https://github.com/AeneasVerif/charon.git charon` — plain stable
+  https://github.com/AeneasVerif/charon.git charon` - plain stable
   fails: libspecr needs `#![feature]`).
 - `charon cargo --preset=aeneas` over the probe crate (dep:
   rust_decimal 1, fn round_half_to_even via round_dp_with_strategy)
@@ -24,6 +24,6 @@
 
 ## The prize (unchanged)
 
-M3: prove RoundingConformance.specRoundSigned ≡ extracted round_dp —
+M3: prove RoundingConformance.specRoundSigned ≡ extracted round_dp -
 upgrading equivalence evidence from "104k tested rows" to "all
 inputs, machine-checked".
