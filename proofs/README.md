@@ -9,7 +9,7 @@ x402 verify-amount incidents).
 
 ## The bridge
 
-```
+```text
 decimal-money (implementation, crates.io)
   └─ examples/export_rounding.rs   runs the REAL round_to_with_policy
        │                           over mantissa×places×policy vectors;
