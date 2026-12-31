@@ -11,7 +11,7 @@
   produced **m2_probe.llbc (159 KB)**: rust_decimal + the probe
   extract cleanly to LLBC. The M2 prerequisite is met.
 
-## What is blocked
+## What was blocked (now resolved: opam provisioned at /fast/aeneas-build - OCaml 5.3.0 + 59 pkgs + ppx_deriving_hash; aeneas binary at /fast/aeneas-build/aeneas/bin/aeneas; regenerate LLBC with aeneas/charon/bin/charon)
 
 - The LLBC → Lean step runs the **aeneas OCaml engine**: no opam on
   this box, no ghcr image at ghcr.io/aeneasverif/aeneas. Next session:
