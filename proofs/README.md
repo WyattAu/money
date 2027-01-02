@@ -52,3 +52,13 @@ cargo run --example export_rounding | python3 proofs/gen_fixtures.py
 - The `fixtures.json` envelope (kind `money.rounding-fixtures`) is
   durable state under the estate.data standard; schemas/kinds/ carries
   its schema when a second consumer appears (EP-3).
+
+## M3 extraction (proofs/m3)
+
+`proofs/m3/RustDecimalRound.lean` is an Aeneas Lean model of the real
+`rust_decimal` rounding path (`round_dp_with_strategy`, `mantissa`, the
+`ops.array` helpers, and the `Decimal` struct), extracted selectively from
+rust_decimal 1.43.0. `proofs/m3/STATUS.md` records the exact Charon/Aeneas
+invocation, hashes, the four remaining core-iterator axioms, and the next
+proof steps. The M2 probe model is kept under `proofs/m2/` for history but
+axiomatizes `Decimal`, so it is not an M3 premise.
