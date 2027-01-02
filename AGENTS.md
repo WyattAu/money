@@ -1,7 +1,8 @@
 # AGENTS.md; money
 
 <!-- gen-agents-md v1 managed: begin (regenerate with scripts/gen-agents-md.py) -->
-Generated 2026-12-09 from engineering-standards/estate.yml.
+
+Generated 2027-01-02 from engineering-standards/estate.yml.
 
 **What this is**: Publishes decimal-money. Accounting core.
 
